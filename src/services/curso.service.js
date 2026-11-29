@@ -7,9 +7,8 @@ async function createCursoService(novoCurso) {
         throw new Error("Erro ao criar novo curso!");
     }
 
-    return cursoRepository;
+    return cursoSalvo;
 }
-
 async function readAllCursoService() {
     const curso = await cursoRepository.readAllCursoRepository();
     
@@ -18,12 +17,13 @@ async function readAllCursoService() {
 
 async function deleteCursoService(id) {
     const mensagemRetorno = await cursoRepository.deleteCursoRepository(id);
+
     if (!mensagemRetorno) {
         throw new Error("Erro ao deletar curso!");
     }
-            return mensagemRetorno;
-}
 
+    return mensagemRetorno;
+}
 
 export default {
     createCursoService,

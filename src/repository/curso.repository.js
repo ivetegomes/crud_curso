@@ -33,7 +33,6 @@ function createCursoRepository(novoCurso) {
         )
     });
 }
-
 function readAllCursoRepository() {
     return new Promise((resolve, reject) => {
         db.all(
@@ -49,23 +48,25 @@ function readAllCursoRepository() {
         );
     });
 }
+
 function deleteCursoRepository(id) {
     return new Promise((resolve, reject) => {
         db.run(
-            `DELETE FROM curso WHERE id = ?`,
+            `DELETE FROM curso WHERE id_curso = ?`,
             [id],
             (error) => {
                 if (error) {
                     reject(error);
                 } else {
-                    resolve((
-                        message = "Curso excluido com sucesso!"
-                    ));
+                    resolve({
+                        message: "Curso excluído com sucesso!"
+                    });
                 }
             }
         );
     });
 }
+
 
 export default {
     createCursoRepository,

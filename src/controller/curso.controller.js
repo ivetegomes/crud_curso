@@ -11,7 +11,6 @@ async function createCursoController(request, response) {
         response.status(400).send(error.message);
     }
 }
-
 async function readAllCursoController(request, response) {
     try {
        const curso = await cursoService.readAllCursoService();
@@ -23,15 +22,17 @@ async function readAllCursoController(request, response) {
 }
 
 async function deleteCursoController(request, response) {
-    const { id } = request.params;
+    const { id_curso } = request.params;
 
     try {
-        const mensagemRetorno = await cursoService.deleteCursoService(id);
-        response.status(200).send({ message: mensagemRetorno });
+        const retorno = await cursoService.deleteCursoService(id_curso);
+        response.status(200).send(retorno);       
     } catch(error) {
-        response.status(400).send(error.message);
+       response.status(400).send(error.message); 
     }
+
 }
+
 
 export default {
     createCursoController,

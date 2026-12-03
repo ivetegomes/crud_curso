@@ -27,7 +27,9 @@ function createCursoRepository(novoCurso) {
                 if (error) {
                     reject(error);
                 } else {
-                    resolve(novoCurso);
+                    resolve({
+                        novoCurso
+                });
                 }
             }
         )
@@ -82,7 +84,7 @@ function updateCursoRepository(id_curso, curso) {
             `UPDATE curso
             SET nome = ?,      
                 area = ?,
-                nivel = ?
+                nivel = ?,
                 modalidade = ?
             WHERE id_curso = ?`,
             [nome, area, nivel, modalidade, id_curso],

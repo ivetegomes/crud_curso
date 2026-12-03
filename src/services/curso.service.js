@@ -14,7 +14,7 @@ async function findAllCursoService() {
     return cursos;
 }
 
-async function findCursoByIdService(id) {
+async function findCursoByIdService(id_curso) {
     const curso = await cursoRepository.findCursoByIdRepository(id_curso);
 
     if (!curso) {
@@ -24,8 +24,8 @@ async function findCursoByIdService(id) {
     return curso;
 }
 
-async function updateCursoService(id, novoCurso) {
-    const curso = await cursoRepository.findCursoByIdRepository(id);
+async function updateCursoService(id_curso, novoCurso) {
+    const curso = await cursoRepository.findCursoByIdRepository(id_curso);
 
     if (!curso) {
         throw new Error("Curso não encontrado!");
@@ -40,14 +40,14 @@ async function updateCursoService(id, novoCurso) {
     return cursoAtualizado;
 }
 
-async function deleteCursoService(id) {
-    const curso = await cursoRepository.findCursoByIdRepository(id);
+async function deleteCursoService(id_curso) {
+    const curso = await cursoRepository.findCursoByIdRepository(id_curso);
 
     if (!curso) {
         throw new Error("Curso não encontrado!");
     }
 
-    const mensagemRetorno =  await cursoRepository.deleteCursoRepository(id);
+    const mensagemRetorno =  await cursoRepository.deleteCursoRepository(id_curso);
 
     if (!mensagemRetorno) {
         throw new Error("Erro ao deletar curso!");

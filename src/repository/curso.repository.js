@@ -33,7 +33,7 @@ function createCursoRepository(novoCurso) {
         )
     });
 }
-function readAllCursoRepository() {
+function findAllCursoRepository() {
     return new Promise((resolve, reject) => {
         db.all(
             `SELECT * FROM curso`,
@@ -49,17 +49,69 @@ function readAllCursoRepository() {
     });
 }
 
-function deleteCursoRepository(id) {
+function findCursoByIdRepository(id_curso) {
     return new Promise((resolve, reject) => {
+        db.get(
+            `SELECT 
+                * 
+            FROM curso
+            WHERE id_curso = ?`,
+            [id_curso],
+            (error, row) => {
+                if (error) {
+                    reject(error);
+                } else {
+                    resolve(row);
+                }
+            }
+        );
+    });
+}
+
+function updateCursoRepository(id_curso, curso) {
+    return new Promise((resolve, reject) => {
+
+        const {
+            nome,
+            area,
+            nivel,
+            modalidade            
+        } = curso;
+
         db.run(
-            `DELETE FROM curso WHERE id_curso = ?`,
-            [id],
+            `UPDATE curso
+            SET nome = ?,      
+                area = ?,
+                nivel = ?
+                modalidade = ?
+            WHERE id_curso = ?`,
+            [nome, area, nivel, modalidade, id_curso],
             (error) => {
                 if (error) {
                     reject(error);
                 } else {
                     resolve({
-                        message: "Curso excluído com sucesso!"
+                        id_curso,
+                        ...curso
+                    });
+                }
+            }
+        )
+    });
+}
+
+function deleteCursoRepository(id_curso) {
+    return new Promise((resolve, reject) => {
+        db.run(
+            `DELETE FROM curso
+            WHERE id_curso = ?`,
+            [id_curso],
+            (error) => {
+                if (error) {
+                    reject(error);
+                } else {
+                    resolve({
+                        message: "Curso excluído com sucesso"
                     });
                 }
             }
@@ -67,10 +119,10 @@ function deleteCursoRepository(id) {
     });
 }
 
-
 export default {
     createCursoRepository,
-    readAllCursoRepository,
+    findAllCursoRepository,
+    findCursoByIdRepository,
+    updateCursoRepository,
     deleteCursoRepository
-
 }

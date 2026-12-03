@@ -5,7 +5,9 @@ const cursoRouter = Router();
 
 cursoRouter.post("/curso", cursoController.createCursoController);
 
-cursoRouter.get("/curso", cursoController.readAllCursoController);
+cursoRouter.get("/curso", cursoController.findAllCursoController);
+
+cursoRouter.put("/curso/:id_curso", cursoController.updateCursoController);
 
 cursoRouter.delete("/curso/:id_curso", cursoController.deleteCursoController);
 

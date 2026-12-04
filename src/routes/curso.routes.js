@@ -7,6 +7,8 @@ cursoRouter.post("/curso", cursoController.createCursoController);
 
 cursoRouter.get("/curso", cursoController.findAllCursoController);
 
+cursoRouter.get("/curso/:id_curso", cursoController.findCursoByIdController);
+
 cursoRouter.put("/curso/:id_curso", cursoController.updateCursoController);
 
 cursoRouter.delete("/curso/:id_curso", cursoController.deleteCursoController);

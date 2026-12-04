@@ -91,10 +91,13 @@ function updateCursoRepository(id_curso, curso) {
             (error) => {
                 if (error) {
                     reject(error);
-                } else {
+                }else {
                     resolve({
-                        id_curso,
-                        ...curso
+                        id: this.lastID,
+                        nome,      
+                        area,
+                        nivel,
+                        modalidade
                     });
                 }
             }
